@@ -481,6 +481,15 @@ proxy-groups:
       - "⚖Load Balance"
       - "REJECT"
 
+  - name: ⚠R18
+    type: select
+    include-all-proxies: true
+    proxies:
+      - "🌏️Main Proxy"
+      - "♾️Auto Select"
+      - "⚖Load Balance"
+      - "REJECT"
+
   - name: 💬Reddit
     type: select
     include-all-proxies: true
@@ -848,6 +857,16 @@ rule-providers:
     proxy: DIRECT
     interval: 86400
 
+  # --- 新增类目（Sakura 源，2026-12 接入）---
+  Porn-Site:
+    type: http
+    behavior: domain
+    format: mrs
+    url: "https://cdn.jsdelivr.net/gh/CauriumX/mihomo-apply@{{RULES_VERSION}}/site/Porn-Site.mrs"
+    path: ./ruleset/Porn-Site.mrs
+    proxy: DIRECT
+    interval: 86400
+
 # ============================================================================
 # 规则 —— 与服务商标准配置完全一致，未做任何改动
 # ============================================================================
@@ -968,6 +987,7 @@ rules:
   - "RULE-SET,Telegram-Site,✈️Telegram"
   - "RULE-SET,Twitch-Site,📺Twitch"
   - "RULE-SET,Twitter-Site,💬Twitter"
+  - "RULE-SET,Porn-Site,⚠R18"
   # ---------- 大厂与国内（放后，避免抢走服务分流） ----------
   - "RULE-SET,Apple-Site,🍎Apple"
   - "RULE-SET,Google-Site,🔍Google"
